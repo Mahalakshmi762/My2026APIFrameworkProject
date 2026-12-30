@@ -35,7 +35,8 @@ pipeline
         stage('Run Sanity API Automation Test on DEV') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                    git 'https://github.com/Mahalakshmi762/My2026APIFrameworkProject.git'
+					deleteDir()
+                    git branch: 'main', url:'https://github.com/Mahalakshmi762/My2026APIFrameworkProject.git'
                    bat "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testrunners/testng_sanity.xml -Denv=dev"
                     
                 }
@@ -54,7 +55,7 @@ pipeline
         stage('Run Regression API Automation Tests on QA') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                    git 'https://github.com/Mahalakshmi762/My2026APIFrameworkProject.git'
+                    git branch: 'main', url:'https://github.com/Mahalakshmi762/My2026APIFrameworkProject.git'
                     bat "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testrunners/testng_regression.xml -Denv=qa"
                     
                 }
@@ -98,7 +99,7 @@ pipeline
         stage('Sanity API Automation Test on Stage') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                    git 'https://github.com/Mahalakshmi762/My2026APIFrameworkProject.git'
+                    git branch: 'main', url:'https://github.com/Mahalakshmi762/My2026APIFrameworkProject.git'
                     bat "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testrunners/testng_sanity.xml -Denv=stage"
                     
                 }
@@ -128,7 +129,7 @@ pipeline
         stage('Sanity API Automation Test on PROD') {
             steps {
                 catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
-                    git 'https://github.com/naveenanimation20/Jan2025APIFramework.git'
+                    git branch: 'main', url: 'https://github.com/Mahalakshmi762/My2026APIFrameworkProject.git'
                     bat "mvn clean test -Dsurefire.suiteXmlFiles=src/test/resources/testrunners/testng_sanity.xml -Denv=prod"
                     
                 }
